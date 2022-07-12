@@ -26,16 +26,16 @@ namespace XiaoFeng.Cryptography
         /// AES
         /// </summary>
         [Description("AES")]
-        AES=0,
+        AES = 0,
         /// <summary>
         /// DES
         /// </summary>
-        [Description("DES")] 
-        DES =1,
+        [Description("DES")]
+        DES = 1,
         /// <summary>
         /// 3DES
         /// </summary>
-        [Description("3DES")] 
-        DES3 =2
+        [Description("3DES")]
+        DES3 = 2
     }
 }
