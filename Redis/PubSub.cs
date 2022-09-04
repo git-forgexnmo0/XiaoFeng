@@ -18,18 +18,6 @@ namespace XiaoFeng.Redis
     /// </summary>
     public partial class RedisClient : Disposable
     {
-        #region 命令订阅一个或多个符合给定模式的频道
-        /// <summary>
-        /// 命令订阅一个或多个符合给定模式的频道
-        /// </summary>
-        /// <param name="dbNum">库索引</param>
-        /// <param name="patterns">频道名称</param>
-        /// <returns></returns>
-        public List<string> Psubscribe(int? dbNum, params string[] patterns)
-        {
-            if (patterns.Length == 0) return null;
-            return this.Execute(CommandType.PSUBSCRIBE, dbNum, result => (List<string>)result.Value, patterns);
-        }
-        #endregion
+        
     }
 }
