@@ -24,7 +24,7 @@ namespace XiaoFeng.Data
         /// <summary>
         /// 标识名
         /// </summary>
-        const string FlagName = "DataHelper:";
+        const string FlagName = "XiaoFeng.Data.DataHelper:";
         /// <summary>
         /// 无参构造器
         /// </summary>
