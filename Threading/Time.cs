@@ -46,7 +46,7 @@ namespace XiaoFeng.Threading
         /// <param name="hour">小时</param>
         /// <param name="minute">分钟</param>
         /// <param name="second">秒</param>
-        public Time(int hour, int minute, int second)
+        public Time(int? hour, int minute, int second)
         {
             this.Hour = hour;
             this.Minute = minute;
@@ -72,17 +72,27 @@ namespace XiaoFeng.Threading
             this.Minute = time.Minute;
             this.Second = time.Second;
         }
+        /// <summary>
+        /// 设置时间
+        /// </summary>
+        /// <param name="time">时间</param>
+        public Time(Times time)
+        {
+            this.Hour = time.Hour;
+            this.Minute = time.Minute;
+            this.Second = time.Second;
+        }
         #endregion;
 
         #region 属性
         /// <summary>
         /// 时
         /// </summary>
-        private int _Hour = 0;
+        private int? _Hour = 0;
         /// <summary>
         /// 时
         /// </summary>
-        public int Hour {
+        public int? Hour {
             get { return this._Hour; }
             set
             {
@@ -134,7 +144,7 @@ namespace XiaoFeng.Threading
         /// <summary>
         /// 总秒数
         /// </summary>
-        public int TotalSeconds { get { return this.Hour * 60 * 60 + this.Minute * 60 + this.Second; } }
+        public int TotalSeconds { get { return this.Hour.GetValueOrDefault() * 60 * 60 + this.Minute * 60 + this.Second; } }
         /// <summary>
         /// 比较大小
         /// </summary>
@@ -206,7 +216,9 @@ namespace XiaoFeng.Threading
         /// <returns></returns>
         public string ToString(string format, IFormatProvider formatProvider)
         {
-            return Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd ") + this.ToString(), formatProvider).ToString(format);
+            var now = DateTime.Now;
+            var that = new DateTime(now.Year, now.Month, now.Day, this.Hour.GetValueOrDefault(), this.Minute, this.Second);
+            return that.ToString(format, formatProvider);
         }
         #endregion
 
@@ -244,5 +256,11 @@ namespace XiaoFeng.Threading
             this.Second += Seconds;
         }
         #endregion
+
+        /// <summary>
+        /// 强制转换
+        /// </summary>
+        /// <param name="v">值</param>
+        public static explicit operator Times(Time v) => new Times(v);
     }
 }
