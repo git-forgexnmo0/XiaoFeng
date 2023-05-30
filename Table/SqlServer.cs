@@ -27,7 +27,7 @@ namespace XiaoFeng.Table
         /// <summary>
         /// 无参构造器
         /// </summary>
-        public SqlServer() { this.Config = new ConnectionConfig { ProviderType = DbProviderType.SQLite }; }
+        public SqlServer() { this.Config = new ConnectionConfig { ProviderType = DbProviderType.SqlServer }; }
         /// <summary>
         /// 设置数据库连接
         /// </summary>
@@ -89,10 +89,9 @@ CREATE NONCLUSTERED INDEX IX_{0}
 ON {0}({2});
 
 {3}
-select 1;
-END
-else
-select 0;
+
+SELECT 1;
+END;
 ";
             table = base.GetTableAttribute(type, tableName, connName, connIndex);
             var dbType = new DataType(DbProviderType.SqlServer);
@@ -113,19 +112,19 @@ select 0;
                 if (columnAttr.IsIndex) Indexs.Add( columnAttr.Name);
                 if (columnAttr.PrimaryKey)
                 {
-                    PrimaryKey = $"[{columnAttr.Name}] ASC,";
+                    //PrimaryKey = $"[{columnAttr.Name}] ASC,";
                     if(!Indexs.Contains(columnAttr.Name)) Indexs.Add(columnAttr.Name);
                 }
                 if (columnAttr.IsUnique) Unique += columnAttr.Name + ",";
                 Description += @"
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'{0}' , @level0type=N'SCHEMA',@level0name=N'dbo', @level1type=N'TABLE',@level1name=N'{1}', @level2type=N'COLUMN',@level2name=N'{2}';{3}".format(columnAttr.Description, table.Name, columnAttr.Name, Environment.NewLine);
             });
-            PrimaryKey = PrimaryKey.TrimEnd(',');
+            //PrimaryKey = PrimaryKey.TrimEnd(',');
             Unique = Unique.TrimEnd(',');
             if (Unique.IsNotNullOrEmpty()) Fields += "CONSTRAINT [UN_{0}] UNIQUE ({1}),{2}".format(table.Name, Unique, Environment.NewLine);
-            if (PrimaryKey.IsNullOrEmpty()) PrimaryKey = "ID";
-            if (PrimaryKey.IsNotNullOrEmpty()) Fields += @"CONSTRAINT [PK_{0}] PRIMARY KEY CLUSTERED({1})
-WITH(PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON[PRIMARY]".format(table.Name, PrimaryKey);
+            //if (PrimaryKey.IsNullOrEmpty()) PrimaryKey = "ID";
+            //if (PrimaryKey.IsNotNullOrEmpty()) Fields += @"CONSTRAINT [PK_{0}] PRIMARY KEY CLUSTERED({1})
+//WITH(PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON[PRIMARY]".format(table.Name, PrimaryKey);
             SqlFormat = SqlFormat.format(table.Name, Fields, Indexs.Join(","), Description);
             if (table.ConnName.IsMatch(@"(^ZW:|;)"))
             {
