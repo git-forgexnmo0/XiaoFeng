@@ -22,6 +22,19 @@ namespace XiaoFeng.Net
         /// <summary>
         /// Uri地址
         /// </summary>
-        Uri Uri { get; set; }
+        Uri Uri { get; }
+        /// <summary>
+        /// 请求配置
+        /// </summary>
+        WebSocketRequestOptions WebSocketRequestOptions { get; }
+        /// <summary>
+        /// 请求数据
+        /// </summary>
+        WebSocketRequest Request { get; set; }
+        /// <summary>
+        /// 启动
+        /// </summary>
+        /// <param name="options">请求配置</param>
+        void Start(WebSocketRequestOptions options);
     }
 }
